@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 800" width="1050" height="800" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs>
+<marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+  <path d="M0,0 L10,5 L0,10" fill="none" stroke="#333" stroke-width="1.3"/></marker>
+<marker id="diamond" viewBox="0 0 16 10" refX="0" refY="5" markerWidth="14" markerHeight="9" orient="auto">
+  <path d="M0,5 L8,0 L16,5 L8,10 Z" fill="#fff" stroke="#333" stroke-width="1.1"/></marker>
+</defs>
+<text x="10.0" y="16.0" font-size="14" text-anchor="start" font-weight="bold" font-style="normal" fill="#111">Event Stream Analyzer — UML Class Diagram</text>
+<rect x="430" y="5" width="14" height="12" fill="#e8f0fb" stroke="#3d6fb6"/>
+<text x="449.0" y="15.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">Strategy</text>
+<rect x="504.8" y="5" width="14" height="12" fill="#fdf0e3" stroke="#c06a14"/>
+<text x="523.8" y="15.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">Chain of Responsibility</text>
+<rect x="663.6" y="5" width="14" height="12" fill="#f1e9fb" stroke="#7a4bb5"/>
+<text x="682.6" y="15.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">Template Method</text>
+<rect x="777.6" y="5" width="14" height="12" fill="#e7f5ea" stroke="#2e8540"/>
+<text x="796.6" y="15.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">Factory</text>
+<rect x="846.8" y="5" width="14" height="12" fill="#f4f4f4" stroke="#777777"/>
+<text x="865.8" y="15.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">Domain model</text>
+<rect x="10" y="34" width="60" height="16" fill="#fafafa" stroke="#999999" stroke-width="1.2"/>
+<rect x="10" y="50" width="355" height="132" fill="#fafafa" stroke="#999999" stroke-width="1.2"/>
+<text x="18.0" y="46.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#999999">cli</text>
+<rect x="22" y="62" width="135" height="79.5" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="89.5" y="74.0" font-size="9" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444">«record»</text>
+<text x="89.5" y="87.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">CliOptions</text>
+<line x1="22" y1="92" x2="157" y2="92" stroke="#333" stroke-width="0.8"/>
+<text x="27.0" y="103.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+inputFile : Path</text>
+<text x="27.0" y="115.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+outDir : Path</text>
+<line x1="22" y1="123.0" x2="157" y2="123.0" stroke="#333" stroke-width="0.8"/>
+<text x="27.0" y="134.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+parse(args) : CliOptions</text>
+<rect x="22" y="153.5" width="135" height="18" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="89.5" y="166.5" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">CliException</text>
+<rect x="212" y="74" width="145" height="55.0" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="284.5" y="87.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">Main</text>
+<line x1="212" y1="92" x2="357" y2="92" stroke="#333" stroke-width="0.8"/>
+<line x1="212" y1="98" x2="357" y2="98" stroke="#333" stroke-width="0.8"/>
+<text x="217.0" y="109.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111" text-decoration="underline">+main(args : String[])</text>
+<text x="217.0" y="121.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111" text-decoration="underline">+run(args, out, err) : int</text>
+<rect x="400" y="80" width="190" height="54.5" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="495.0" y="92.0" font-size="9" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444">«Factory»</text>
+<text x="495.0" y="105.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">AnalyzerFactory</text>
+<line x1="400" y1="110" x2="590" y2="110" stroke="#333" stroke-width="0.8"/>
+<line x1="400" y1="116" x2="590" y2="116" stroke="#333" stroke-width="0.8"/>
+<text x="405.0" y="127.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111" text-decoration="underline">+createDefault() : EventStreamAnalyzer</text>
+<rect x="650" y="56" width="265" height="105.0" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="782.5" y="69.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">EventStreamAnalyzer</text>
+<line x1="650" y1="74" x2="915" y2="74" stroke="#333" stroke-width="0.8"/>
+<text x="655.0" y="85.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">-linesRead : long</text>
+<text x="655.0" y="97.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">-linesClassified : long</text>
+<line x1="650" y1="105.0" x2="915" y2="105.0" stroke="#333" stroke-width="0.8"/>
+<text x="655.0" y="116.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+process(line : String)</text>
+<text x="655.0" y="128.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+processFile(input : Path)</text>
+<text x="655.0" y="141.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+results() : Map&lt;String, Map&lt;String,Object&gt;&gt;</text>
+<text x="655.0" y="153.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+writeResults(outDir : Path) : List&lt;Path&gt;</text>
+<path d="M212,101.5 H157" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#open)"/>
+<text x="184.5" y="97.5" font-size="9" text-anchor="middle" font-weight="normal" font-style="normal" fill="#333">«parses»</text>
+<path d="M89.5,141.5 V153.5" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#open)"/>
+<text x="94.5" y="150.5" font-size="9" text-anchor="start" font-weight="normal" font-style="normal" fill="#333">«throws»</text>
+<path d="M357,101.5 H400" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#open)"/>
+<text x="378.5" y="97.5" font-size="9" text-anchor="middle" font-weight="normal" font-style="normal" fill="#333">«uses»</text>
+<path d="M590,107.25 H650" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#open)"/>
+<text x="620.0" y="103.2" font-size="9" text-anchor="middle" font-weight="normal" font-style="normal" fill="#333">«creates»</text>
+<rect x="10" y="223" width="60" height="16" fill="#e8f0fb" stroke="#3d6fb6" stroke-width="1.2"/>
+<rect x="10" y="239" width="200" height="150" fill="#e8f0fb" stroke="#3d6fb6" stroke-width="1.2"/>
+<text x="18.0" y="235.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#3d6fb6">parser</text>
+<rect x="142.8" y="244" width="61.2" height="15" rx="7.5" fill="#3d6fb6"/>
+<text x="173.4" y="254.5" font-size="9" text-anchor="middle" font-weight="bold" font-style="normal" fill="#fff">Strategy</text>
+<rect x="22" y="269" width="178" height="54.5" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="111.0" y="281.0" font-size="9" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444">«interface»</text>
+<text x="111.0" y="294.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">LineParser</text>
+<line x1="22" y1="299" x2="200" y2="299" stroke="#333" stroke-width="0.8"/>
+<line x1="22" y1="305" x2="200" y2="305" stroke="#333" stroke-width="0.8"/>
+<text x="27.0" y="316.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+parse(line) : Optional&lt;Map&gt;</text>
+<rect x="22" y="349" width="178" height="18" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="111.0" y="362.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">KeyValueLineParser</text>
+<path d="M111.0,349 V334.5" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="5,3"/>
+<polygon points="111.0,323.5 105.0,334.5 117.0,334.5" fill="#fff" stroke="#333"/>
+<rect x="225" y="223" width="81.0" height="16" fill="#fdf0e3" stroke="#c06a14" stroke-width="1.2"/>
+<rect x="225" y="239" width="300" height="276" fill="#fdf0e3" stroke="#c06a14" stroke-width="1.2"/>
+<text x="233.0" y="235.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#c06a14">classifier</text>
+<rect x="369.29999999999995" y="244" width="149.70000000000002" height="15" rx="7.5" fill="#c06a14"/>
+<text x="444.1" y="254.5" font-size="9" text-anchor="middle" font-weight="bold" font-style="normal" fill="#fff">Chain of Responsibility</text>
+<rect x="416.5" y="262" width="102.5" height="15" rx="7.5" fill="#7a4bb5"/>
+<text x="467.8" y="272.5" font-size="9" text-anchor="middle" font-weight="bold" font-style="normal" fill="#fff">Template Method</text>
+<rect x="237" y="287" width="258" height="92.0" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="366.0" y="299.0" font-size="9" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444">«abstract»</text>
+<text x="366.0" y="312.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="italic" fill="#111">RecordClassifier</text>
+<line x1="237" y1="317" x2="495" y2="317" stroke="#333" stroke-width="0.8"/>
+<text x="242.0" y="328.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">-next : RecordClassifier</text>
+<line x1="237" y1="335.5" x2="495" y2="335.5" stroke="#333" stroke-width="0.8"/>
+<text x="242.0" y="346.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+linkWith(next) : RecordClassifier</text>
+<text x="242.0" y="359.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+classify(fields) : Optional&lt;EventRecord&gt; {final}</text>
+<text x="242.0" y="371.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111">#tryClassify(fields) : Optional&lt;EventRecord&gt;</text>
+<rect x="285" y="405.0" width="200" height="18" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="385.0" y="418.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">SensorReadingClassifier</text>
+<rect x="285" y="439.0" width="200" height="18" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="385.0" y="452.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">DeviceEventClassifier</text>
+<rect x="285" y="473.0" width="200" height="18" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="385.0" y="486.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">AccessRecordClassifier</text>
+<path d="M262,390.0 V482.0" fill="none" stroke="#333" stroke-width="1"/>
+<polygon points="262,379.0 256,390.0 268,390.0" fill="#fff" stroke="#333"/>
+<path d="M262,414.0 H285" fill="none" stroke="#333" stroke-width="1"/>
+<path d="M262,448.0 H285" fill="none" stroke="#333" stroke-width="1"/>
+<path d="M262,482.0 H285" fill="none" stroke="#333" stroke-width="1"/>
+<path d="M495,309 H511 V345 H495" fill="none" stroke="#333" stroke-width="1" marker-end="url(#open)"/>
+<text x="493.0" y="305.0" font-size="9" text-anchor="end" font-weight="normal" font-style="normal" fill="#333">next 0..1</text>
+<rect x="540" y="223" width="81.0" height="16" fill="#e8f0fb" stroke="#3d6fb6" stroke-width="1.2"/>
+<rect x="540" y="239" width="285" height="345" fill="#e8f0fb" stroke="#3d6fb6" stroke-width="1.2"/>
+<text x="548.0" y="235.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#3d6fb6">aggregator</text>
+<rect x="757.8" y="244" width="61.2" height="15" rx="7.5" fill="#3d6fb6"/>
+<text x="788.4" y="254.5" font-size="9" text-anchor="middle" font-weight="bold" font-style="normal" fill="#fff">Strategy</text>
+<rect x="716.5" y="262" width="102.5" height="15" rx="7.5" fill="#7a4bb5"/>
+<text x="767.8" y="272.5" font-size="9" text-anchor="middle" font-weight="bold" font-style="normal" fill="#fff">Template Method</text>
+<rect x="552" y="287" width="260" height="92.0" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="682.0" y="299.0" font-size="9" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444">«interface»</text>
+<text x="682.0" y="312.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">Aggregator</text>
+<line x1="552" y1="317" x2="812" y2="317" stroke="#333" stroke-width="0.8"/>
+<line x1="552" y1="323" x2="812" y2="323" stroke="#333" stroke-width="0.8"/>
+<text x="557.0" y="334.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+name() : String</text>
+<text x="557.0" y="346.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+accepts(r : EventRecord) : boolean</text>
+<text x="557.0" y="359.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+add(r : EventRecord)</text>
+<text x="557.0" y="371.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+result() : Map&lt;String,Object&gt;</text>
+<rect x="552" y="401.0" width="260" height="67.0" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="682.0" y="413.0" font-size="9" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444">«abstract»</text>
+<text x="682.0" y="426.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="italic" fill="#111">TypedAggregator&lt;T extends EventRecord&gt;</text>
+<line x1="552" y1="431.0" x2="812" y2="431.0" stroke="#333" stroke-width="0.8"/>
+<line x1="552" y1="437.0" x2="812" y2="437.0" stroke="#333" stroke-width="0.8"/>
+<text x="557.0" y="448.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+add(r : EventRecord) {final}</text>
+<text x="557.0" y="460.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111">#accept(record : T)</text>
+<path d="M682.0,401.0 V390.0" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="5,3"/>
+<polygon points="682.0,379.0 676.0,390.0 688.0,390.0" fill="#fff" stroke="#333"/>
+<rect x="600" y="490.0" width="200" height="18" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="700.0" y="503.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">SensorAggregator</text>
+<rect x="600" y="522.0" width="200" height="18" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="700.0" y="535.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">DeviceEventAggregator</text>
+<rect x="600" y="554.0" width="200" height="18" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="700.0" y="567.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">AccessAggregator</text>
+<path d="M577,479.0 V563.0" fill="none" stroke="#333" stroke-width="1"/>
+<polygon points="577,468.0 571,479.0 583,479.0" fill="#fff" stroke="#333"/>
+<path d="M577,499.0 H600" fill="none" stroke="#333" stroke-width="1"/>
+<path d="M577,531.0 H600" fill="none" stroke="#333" stroke-width="1"/>
+<path d="M577,563.0 H600" fill="none" stroke="#333" stroke-width="1"/>
+<rect x="840" y="223" width="60" height="16" fill="#e8f0fb" stroke="#3d6fb6" stroke-width="1.2"/>
+<rect x="840" y="239" width="200" height="150" fill="#e8f0fb" stroke="#3d6fb6" stroke-width="1.2"/>
+<text x="848.0" y="235.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#3d6fb6">output</text>
+<rect x="972.8" y="244" width="61.2" height="15" rx="7.5" fill="#3d6fb6"/>
+<text x="1003.4" y="254.5" font-size="9" text-anchor="middle" font-weight="bold" font-style="normal" fill="#fff">Strategy</text>
+<rect x="850" y="269" width="182" height="54.5" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="941.0" y="281.0" font-size="9" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444">«interface»</text>
+<text x="941.0" y="294.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">ResultWriter</text>
+<line x1="850" y1="299" x2="1032" y2="299" stroke="#333" stroke-width="0.8"/>
+<line x1="850" y1="305" x2="1032" y2="305" stroke="#333" stroke-width="0.8"/>
+<text x="855.0" y="316.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+write(outDir, name, result) : Path</text>
+<rect x="850" y="349" width="182" height="18" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="941.0" y="362.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">JsonResultWriter</text>
+<path d="M941.0,349 V334.5" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="5,3"/>
+<polygon points="941.0,323.5 935.0,334.5 947.0,334.5" fill="#fff" stroke="#333"/>
+<path d="M670,161.0 V191.0 H111.0 V269" fill="none" stroke="#333" stroke-width="1" marker-end="url(#open)" marker-start="url(#diamond)"/>
+<text x="107.0" y="264.0" font-size="9" text-anchor="end" font-weight="normal" font-style="normal" fill="#333">1</text>
+<path d="M715,161.0 V203.0 H366.0 V287" fill="none" stroke="#333" stroke-width="1" marker-end="url(#open)" marker-start="url(#diamond)"/>
+<text x="362.0" y="282.0" font-size="9" text-anchor="end" font-weight="normal" font-style="normal" fill="#333">1</text>
+<text x="352.0" y="282.0" font-size="9" text-anchor="end" font-weight="normal" font-style="italic" fill="#333">head of chain</text>
+<path d="M760,161.0 V211 H640 V287" fill="none" stroke="#333" stroke-width="1" marker-end="url(#open)" marker-start="url(#diamond)"/>
+<text x="636.0" y="282.0" font-size="9" text-anchor="end" font-weight="normal" font-style="normal" fill="#333">*</text>
+<path d="M880,161.0 V191.0 H941.0 V269" fill="none" stroke="#333" stroke-width="1" marker-end="url(#open)" marker-start="url(#diamond)"/>
+<text x="937.0" y="264.0" font-size="9" text-anchor="end" font-weight="normal" font-style="normal" fill="#333">*</text>
+<rect x="10" y="595" width="60" height="16" fill="#f4f4f4" stroke="#777777" stroke-width="1.2"/>
+<rect x="10" y="611" width="815" height="182" fill="#f4f4f4" stroke="#777777" stroke-width="1.2"/>
+<text x="18.0" y="607.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#777777">model</text>
+<rect x="330" y="625" width="170" height="30" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="415.0" y="637.0" font-size="9" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444">«sealed interface»</text>
+<text x="415.0" y="650.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">EventRecord</text>
+<rect x="20" y="691" width="100" height="92.0" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="70.0" y="703.0" font-size="9" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444">«enumeration»</text>
+<text x="70.0" y="716.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">Severity</text>
+<line x1="20" y1="721" x2="120" y2="721" stroke="#333" stroke-width="0.8"/>
+<text x="25.0" y="732.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">CRITICAL</text>
+<text x="25.0" y="744.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">ERROR</text>
+<text x="25.0" y="757.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">WARN</text>
+<text x="25.0" y="769.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">INFO</text>
+<line x1="20" y1="777.0" x2="120" y2="777.0" stroke="#333" stroke-width="0.8"/>
+<rect x="145" y="691" width="160" height="67.0" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="225.0" y="703.0" font-size="9" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444">«record»</text>
+<text x="225.0" y="716.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">DeviceEvent</text>
+<line x1="145" y1="721" x2="305" y2="721" stroke="#333" stroke-width="0.8"/>
+<text x="150.0" y="732.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">device : String</text>
+<text x="150.0" y="744.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">severity : Severity</text>
+<line x1="145" y1="752.0" x2="305" y2="752.0" stroke="#333" stroke-width="0.8"/>
+<rect x="330" y="691" width="160" height="67.0" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="410.0" y="703.0" font-size="9" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444">«record»</text>
+<text x="410.0" y="716.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">SensorReading</text>
+<line x1="330" y1="721" x2="490" y2="721" stroke="#333" stroke-width="0.8"/>
+<text x="335.0" y="732.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">sensor : String</text>
+<text x="335.0" y="744.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">reading : double</text>
+<line x1="330" y1="752.0" x2="490" y2="752.0" stroke="#333" stroke-width="0.8"/>
+<rect x="515" y="691" width="175" height="92.0" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="602.5" y="703.0" font-size="9" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444">«record»</text>
+<text x="602.5" y="716.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">AccessRecord</text>
+<line x1="515" y1="721" x2="690" y2="721" stroke="#333" stroke-width="0.8"/>
+<text x="520.0" y="732.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">user : String</text>
+<text x="520.0" y="744.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">door : String</text>
+<text x="520.0" y="757.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">result : AccessResult</text>
+<text x="520.0" y="769.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">durationMs : long</text>
+<line x1="515" y1="777.0" x2="690" y2="777.0" stroke="#333" stroke-width="0.8"/>
+<rect x="712" y="691" width="100" height="67.0" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="762.0" y="703.0" font-size="9" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444">«enumeration»</text>
+<text x="762.0" y="716.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">AccessResult</text>
+<line x1="712" y1="721" x2="812" y2="721" stroke="#333" stroke-width="0.8"/>
+<text x="717.0" y="732.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">GRANTED</text>
+<text x="717.0" y="744.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">DENIED</text>
+<line x1="712" y1="752.0" x2="812" y2="752.0" stroke="#333" stroke-width="0.8"/>
+<path d="M415.0,666 V677" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="5,3"/>
+<polygon points="415.0,655 409.0,666 421.0,666" fill="#fff" stroke="#333"/>
+<path d="M225.0,677 H602.5" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="5,3"/>
+<path d="M225.0,677 V691" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="5,3"/>
+<path d="M410.0,677 V691" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="5,3"/>
+<path d="M602.5,677 V691" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="5,3"/>
+<path d="M145,731 H120" fill="none" stroke="#333" stroke-width="1" marker-end="url(#open)"/>
+<path d="M690,731 H712" fill="none" stroke="#333" stroke-width="1" marker-end="url(#open)"/>
+<path d="M325,491.0 V625" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#open)"/>
+<text x="329.0" y="619.0" font-size="9" text-anchor="start" font-weight="normal" font-style="normal" fill="#333">«creates»</text>
+<rect x="838" y="631" width="202" height="104.5" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="939.0" y="643.0" font-size="9" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444">«utility»</text>
+<text x="939.0" y="656.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">Statistics</text>
+<line x1="838" y1="661" x2="1040" y2="661" stroke="#333" stroke-width="0.8"/>
+<line x1="838" y1="667" x2="1040" y2="667" stroke="#333" stroke-width="0.8"/>
+<text x="843.0" y="678.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111" text-decoration="underline">+min/max/mean(double[]) : double</text>
+<text x="843.0" y="690.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111" text-decoration="underline">+median(double[]) : double</text>
+<text x="843.0" y="703.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111" text-decoration="underline">+populationStdDev(double[]) : double</text>
+<text x="843.0" y="715.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111" text-decoration="underline">+nearestRankPercentile(sorted, p)</text>
+<text x="843.0" y="728.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111" text-decoration="underline">+roundToOneDecimal(double) : Number</text>
+<path d="M800,499.0 H900 V631" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#open)"/>
+<path d="M800,563.0 H960 V631" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#open)"/>
+<text x="964.0" y="625.0" font-size="9" text-anchor="start" font-weight="normal" font-style="normal" fill="#333">«uses»</text>
+</svg>

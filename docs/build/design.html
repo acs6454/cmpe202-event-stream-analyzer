@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Event Stream Analyzer — Design Document</title>
+<style>
+  @page { size: Letter; margin: 0.7in 0.75in; }
+  @page wide { size: Letter landscape; margin: 0.4in; }
+  body { font-family: Helvetica, Arial, sans-serif; font-size: 10.5pt; line-height: 1.42; color: #1a1a1a; }
+  h1 { font-size: 20pt; margin: 0 0 2pt; }
+  .sub { color: #555; margin: 0 0 14pt; font-size: 10pt; }
+  h2 { font-size: 13.5pt; margin: 16pt 0 5pt; padding-bottom: 2pt; border-bottom: 1.5px solid #3d6fb6; color: #1f3f6e; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 11pt 0 3pt; break-after: avoid; }
+  p { margin: 4pt 0 6pt; }
+  ul, ol { margin: 3pt 0 6pt; padding-left: 18pt; }
+  li { margin: 2pt 0; }
+  code { font-family: Menlo, Consolas, monospace; font-size: 9pt; background: #f2f4f7; padding: 0 2px; border-radius: 2px; }
+  table { border-collapse: collapse; width: 100%; margin: 5pt 0 8pt; font-size: 9.5pt; }
+  tr { break-inside: avoid; }
+  th, td { border: 1px solid #c9ced6; padding: 4pt 6pt; vertical-align: top; text-align: left; }
+  th { background: #eef2f8; }
+  .pipeline { display: flex; align-items: center; gap: 6pt; margin: 6pt 0 10pt; font-size: 9pt; }
+  .pipeline div.s { flex: 1; white-space: nowrap; border: 1px solid #3d6fb6; background: #e8f0fb; border-radius: 4px; padding: 4pt 7pt; text-align: center; }
+  .pipeline div.s b { display: block; font-size: 9.5pt; }
+  .pipeline span { color: #3d6fb6; font-weight: bold; }
+  .diagram-page { page: wide; break-before: page; break-after: page; text-align: center; }
+  .diagram-page img { width: 100%; max-height: 6.55in; object-fit: contain; }
+  .diagram-page p { font-size: 9pt; color: #444; text-align: left; margin-top: 4pt; }
+  .tag { display: inline-block; font-size: 8.5pt; font-weight: bold; color: #fff; border-radius: 8px; padding: 0 6pt; }
+  .t-s { background: #3d6fb6; } .t-c { background: #c06a14; } .t-t { background: #7a4bb5; } .t-f { background: #2e8540; }
+  .avoid { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<h1>Event Stream Analyzer — Design Document</h1>
+<p class="sub">CMPE 202 · Homework · Part I (Design) · Java 17, Maven, Jackson, JUnit 5</p>
+
+<h2>1. Problem Statement</h2>
+<p>
+  A smart building produces one log file of mixed IoT events. Each line is a set of
+  space-separated <code>key=value</code> pairs. A value that contains spaces is wrapped in double quotes.
+  Lines from several kinds of source are interleaved. <b>Sensor readings</b> are numeric measurements such as
+  temperature or humidity. <b>Device events</b> are alerts with a severity. <b>Access records</b> are badge
+  attempts at doors with a GRANTED/DENIED result and a decision time. Some lines are corrupt, incomplete, or
+  carry values of the wrong type, such as <code>reading=abc</code>.
+</p>
+<p>
+  The application must parse each line, work out what kind of record it is from the keys it contains, and
+  silently drop anything that does not qualify. It then computes a per-type summary:
+  per-sensor descriptive statistics, per-severity and per-device counts, and per-door decision-time
+  percentiles, outcome counts and suspicious users. Each summary goes to its own pretty-printed JSON file.
+  The command line reports clear errors and a non-zero exit code when the input is missing.
+</p>
+<p>
+  The underlying design problem is <b>change</b>. New record types (for example network logs), new input
+  formats (JSON Lines) and new output formats (CSV) are expected. The design must let these be added by
+  <i>adding classes</i>, not by editing a central <code>if/else</code> block. To get there, parsing,
+  classification, aggregation and output are kept as four separate responsibilities behind four abstractions:
+</p>
+<div class="pipeline">
+  <div class="s"><b>LineParser</b>text → Map&lt;key,value&gt;</div><span>→</span>
+  <div class="s" style="border-color:#c06a14;background:#fdf0e3"><b>RecordClassifier chain</b>Map → EventRecord</div><span>→</span>
+  <div class="s"><b>Aggregator × N</b>EventRecord → summary</div><span>→</span>
+  <div class="s"><b>ResultWriter × M</b>summary → file</div>
+</div>
+<p><code>EventStreamAnalyzer</code> runs this pipeline. <code>AnalyzerFactory</code> decides which concrete classes
+plug into each stage.</p>
+
+<h2>2. Pattern Selection</h2>
+
+<h3><span class="tag t-c">Chain of Responsibility</span> — classification</h3>
+<p><b>Where:</b> <code>RecordClassifier</code> (abstract handler) with <code>SensorReadingClassifier</code>,
+<code>DeviceEventClassifier</code> and <code>AccessRecordClassifier</code>. Each handler checks whether the parsed
+fields form a valid record of its type: the required keys are present and the values are valid. If they do,
+it builds the typed record. If not, it passes the fields to the next handler. When the end of the chain is
+reached, the line is unclassified and is skipped silently. <code>AnalyzerFactory</code> links the chain
+<code>Sensor → Device → Access</code>.</p>
+<p><b>Why it beats the simpler alternative:</b> the obvious solution is one method with
+<code>if (has sensor &amp;&amp; reading numeric) … else if (has severity …) … else if …</code>. That method has to
+change for every new record type. It mixes the validation rules of all types, and it grows into exactly the
+"giant if/else chain" the assignment forbids. With the chain, each rule lives in a small class that can be tested
+on its own. A new type is one new handler plus one extra link. The "fall through when invalid" behaviour is also
+handled correctly. For example, a line with <code>sensor=…</code> and <code>reading=abc</code> still gets
+the chance to qualify as a device event.</p>
+
+<h3><span class="tag t-s">Strategy</span> — input format, aggregation, output format</h3>
+<p><b>Where:</b> three interchangeable families.</p>
+<ul>
+  <li><code>LineParser</code> → <code>KeyValueLineParser</code> (input format).</li>
+  <li><code>Aggregator</code> → <code>SensorAggregator</code>, <code>DeviceEventAggregator</code>, <code>AccessAggregator</code> (one summarising algorithm per record type).</li>
+  <li><code>ResultWriter</code> → <code>JsonResultWriter</code> (output format).</li>
+</ul>
+<p><code>EventStreamAnalyzer</code> only depends on the interfaces. It receives one parser, a list of aggregators
+and a list of writers. It offers every classified record to every aggregator, and each aggregator keeps only the
+types it <code>accepts()</code>. This removes any <code>switch</code> on record type.</p>
+<p><b>Why it beats the simpler alternative:</b> hard-coding the parser, the statistics and the JSON code into
+one analyzer class would be shorter. But that class would then have to change for every new format or type,
+and it could not be unit-tested piece by piece. With strategies, a JSON Lines parser or a CSV writer is a
+drop-in class. Several writers can also run side by side (JSON <i>and</i> CSV), because the analyzer holds a
+list of them.</p>
+
+<h3><span class="tag t-t">Template Method</span> — fixed algorithm skeletons</h3>
+<p><b>Where:</b></p>
+<ul>
+  <li><code>RecordClassifier.classify()</code> is <code>final</code>: it calls the
+<code>tryClassify()</code> hook and delegates to <code>next</code> if the hook returns empty. Subclasses cannot
+break the chain's delegation logic.</li>
+  <li><code>TypedAggregator&lt;T&gt;.add()</code> is <code>final</code>: it does the type check and the
+cast once, then calls the typed hook <code>accept(T)</code>.</li>
+</ul>
+<p><b>Why:</b> without it, every handler would re-implement "otherwise call next", and every aggregator would
+repeat <code>instanceof</code> and cast code. Both are easy to get subtly wrong.</p>
+
+<h3><span class="tag t-f">Factory</span> — object wiring</h3>
+<p><b>Where:</b> <code>AnalyzerFactory.createDefault()</code> builds the parser, the classifier chain (in
+priority order), fresh stateful aggregators and the writers, then returns a ready
+<code>EventStreamAnalyzer</code>. <code>Main</code> never calls <code>new</code> on a concrete strategy.</p>
+<p><b>Why:</b> otherwise the wiring would sit in <code>main()</code> or inside the analyzer's constructor,
+coupling them to every concrete class. Centralising it gives one known place to register a new
+type or format. It also guarantees that each run gets new aggregator instances, so no state leaks between runs.</p>
+
+<h2>3. Consequences</h2>
+<table>
+  <tr><th style="width:17%">Pattern</th><th style="width:42%">Benefits</th><th>Drawbacks / trade-offs</th></tr>
+  <tr><td><b>Chain of Responsibility</b></td>
+    <td>Open/closed: a new record type is a new handler. Each rule is small and unit-testable. Invalid lines
+      fall through naturally to "skip". The priority order between types is explicit in one place.</td>
+    <td>More classes than one method. Behaviour depends on chain order, which is not visible from inside a
+      handler: a line that qualifies as two types is claimed by the first. Every unclassified line walks the
+      whole chain (O(#types), which is negligible here). Debugging means following delegation.</td></tr>
+  <tr><td><b>Strategy</b></td>
+    <td>Formats and algorithms can be swapped or combined (several writers) without touching the analyzer.
+      Each aggregator is tested in isolation with hand-built records, with no file I/O. Single
+      responsibility per class.</td>
+    <td>More interfaces and indirection: a reader must open the factory to see which implementation runs.
+      Results are exchanged as a generic <code>Map&lt;String,Object&gt;</code> tree, which trades compile-time
+      typing for format-neutral writers. Every record is offered to every aggregator (a cheap
+      <code>isInstance</code> check).</td></tr>
+  <tr><td><b>Template Method</b></td>
+    <td>Removes duplicated delegation and cast code. Subclasses implement only the variable step. The
+      <code>final</code> template protects the invariant.</td>
+    <td>Inheritance-based, so it couples subclasses to the base class and they cannot extend anything else.
+      The control flow is "inverted", since the base class calls the subclass, which is less obvious to newcomers.</td></tr>
+  <tr><td><b>Factory</b></td>
+    <td>A single composition root. Easy to build alternative configurations, for example a test analyzer with
+      fakes. Callers depend only on abstractions.</td>
+    <td>The factory itself must be edited to register new classes (a small, deliberate change). It is one more
+      level of indirection. For very large systems a registry or <code>ServiceLoader</code> would scale better.</td></tr>
+</table>
+
+<div class="diagram-page">
+  <img src="../class-diagram.svg" alt="UML class diagram">
+  <p><b>Figure 1 — UML class diagram.</b> Coloured packages and badges mark where each pattern is applied:
+  <b>Strategy</b> (blue: <code>LineParser</code>, <code>Aggregator</code>, <code>ResultWriter</code>),
+  <b>Chain of Responsibility</b> (orange: <code>RecordClassifier</code> and its <code>next</code> self-association),
+  <b>Template Method</b> (purple: final <code>classify()</code> / <code>add()</code> with abstract hooks
+  <code>tryClassify()</code> / <code>accept()</code>), and <b>Factory</b> (green stereotype:
+  <code>AnalyzerFactory</code>). Hollow diamonds show the analyzer aggregating its pluggable strategies.
+  PlantUML source: <code>docs/class-diagram.puml</code>.</p>
+</div>
+
+<h2>4. Extensibility</h2>
+<p>In each scenario below, existing classes keep their core logic unchanged. The only existing class that is
+touched is the composition root <code>AnalyzerFactory</code>, which gets one more line of wiring.</p>
+
+<div class="avoid">
+<h3>A. New record type: Network Logs (<code>bytes_in</code>, <code>bytes_out</code>, <code>interface</code>)</h3>
+<ul>
+  <li><b>Add</b> <code>model/NetworkLog</code>: <code>record NetworkLog(String iface, long bytesIn, long bytesOut) implements EventRecord</code>.
+      Add it to the <code>permits</code> list of the sealed <code>EventRecord</code>, which is a declaration change only.</li>
+  <li><b>Add</b> <code>classifier/NetworkLogClassifier extends RecordClassifier</code>: implements <code>tryClassify()</code> (requires
+      <code>interface</code> plus two non-negative integers).</li>
+  <li><b>Add</b> <code>aggregator/NetworkLogAggregator extends TypedAggregator&lt;NetworkLog&gt;</code> with <code>NAME = "network"</code>
+      (for example, totals and averages per interface, reusing <code>Statistics</code>).</li>
+  <li><b>Modify (wiring only)</b> <code>AnalyzerFactory</code>: append the classifier to the chain and the aggregator to the list.
+      The analyzer then writes <code>network.json</code> automatically through the existing writers.</li>
+</ul>
+</div>
+
+<div class="avoid">
+<h3>B. New input format: JSON Lines</h3>
+<ul>
+  <li><b>Add</b> <code>parser/JsonLinesParser implements LineParser</code>: uses Jackson to read each line as a flat JSON object
+      and converts its scalar values to strings in a <code>Map&lt;String,String&gt;</code>. It returns empty for invalid JSON
+      or non-objects.</li>
+  <li><b>Modify (wiring only)</b> <code>AnalyzerFactory</code>, plus optionally a <code>--format jsonl</code> option in
+      <code>CliOptions</code>, to choose the parser.</li>
+  <li><b>No change</b> to classifiers, aggregators or writers, because they only ever see the field map. The numeric validation
+      in the classifiers still applies, since values arrive as text.</li>
+</ul>
+</div>
+
+<div class="avoid">
+<h3>C. New output format: CSV in addition to JSON</h3>
+<ul>
+  <li><b>Add</b> <code>output/CsvResultWriter implements ResultWriter</code>: writes <code>&lt;name&gt;.csv</code> by flattening the result
+      tree into rows. Nested keys become columns (<code>sensor,count,minimum,…</code> or
+      <code>door,decision_times.min,…</code>), and lists such as <code>flagged_users</code> are joined with <code>;</code>.</li>
+  <li><b>Modify (wiring only)</b> <code>AnalyzerFactory.writers()</code>: return <code>List.of(new JsonResultWriter(), new CsvResultWriter())</code>.
+      <code>EventStreamAnalyzer.writeResults()</code> already loops over every writer, so both files are produced.</li>
+</ul>
+</div>
+
+<h2>5. Computation Rules and Assumptions</h2>
+<ul>
+  <li><b>Parsing:</b> tokens are <code>key=value</code>. A value starting with <code>"</code> runs to the next <code>"</code>
+    (no escapes), and anything after the first <code>=</code> belongs to the value. A line containing a token without
+    <code>=</code>, an empty key or an unterminated quote is treated as corrupted and skipped. If a key repeats, the last value wins.
+    <code>ts</code> is parsed but not used. Extra keys are ignored.</li>
+  <li><b>Validation:</b> <code>reading</code> must be a plain decimal number (sign and exponent allowed; NaN, Infinity,
+    hex and <code>1.5f</code> are rejected). <code>duration_ms</code> must be a non-negative integer.
+    <code>severity</code>/<code>result</code> must match exactly (case-sensitive). <code>sensor</code>, <code>device</code>,
+    <code>user</code> and <code>door</code> must be non-empty.</li>
+  <li><b>Priority:</b> if a line qualifies as more than one type, the chain order Sensor → Device → Access decides.</li>
+  <li><b>Statistics:</b> median = middle value, or the mean of the two middle values for even N. Standard deviation is the
+    <i>population</i> value (÷N). Percentiles use <b>nearest rank</b>: index <code>ceil(p/100·N) − 1</code> of the
+    sorted list. Decimals are rounded half-up to one place, and whole results are written without a decimal point
+    (<code>45</code>, not <code>45.0</code>).</li>
+  <li><b>Output:</b> <code>sensors.json</code>, <code>devices.json</code> and <code>access.json</code> are always written,
+    as <code>{}</code> when empty. When device events exist, all four severities appear in <code>by_severity</code>, including
+    zero counts. Both GRANTED and DENIED appear per door. <code>flagged_users</code> (≥ 3 DENIED on that door) is sorted.
+    The output directory is created if needed.</li>
+  <li><b>Errors:</b> a missing <code>--file</code>, a missing flag value, an unknown flag, or an input that does not exist or
+    is not a regular file prints <code>Error: …</code> plus usage to stderr and exits with code 2. I/O failures exit with 1.</li>
+</ul>
+
+</body>
+</html>

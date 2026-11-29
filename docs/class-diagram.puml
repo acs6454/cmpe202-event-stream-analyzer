@@ -1,0 +1,139 @@
+@startuml class-diagram
+' Render with: plantuml -tpng docs/class-diagram.puml   (or paste into https://www.plantuml.com/plantuml)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+title Event Stream Analyzer - Class Diagram
+
+package cli {
+  class Main {
+    +{static} main(args : String[])
+    +{static} run(args, out, err) : int
+  }
+  class CliOptions <<record>> {
+    +inputFile : Path
+    +outDir : Path
+    +{static} parse(args : String[]) : CliOptions
+  }
+  class CliException
+}
+
+class AnalyzerFactory <<Factory>> {
+  +{static} createDefault() : EventStreamAnalyzer
+}
+
+class EventStreamAnalyzer {
+  +process(line : String)
+  +processFile(input : Path)
+  +results() : Map<String, Map>
+  +writeResults(outDir : Path) : List<Path>
+}
+
+package parser <<Strategy>> {
+  interface LineParser {
+    +parse(line : String) : Optional<Map<String,String>>
+  }
+  class KeyValueLineParser
+}
+
+package classifier <<Chain of Responsibility + Template Method>> {
+  abstract class RecordClassifier {
+    -next : RecordClassifier
+    +linkWith(next) : RecordClassifier
+    +classify(fields) : Optional<EventRecord> {final, template}
+    #{abstract} tryClassify(fields) : Optional<EventRecord>
+  }
+  class SensorReadingClassifier
+  class DeviceEventClassifier
+  class AccessRecordClassifier
+}
+
+package model {
+  interface EventRecord <<sealed>>
+  class SensorReading <<record>> {
+    sensor : String
+    reading : double
+  }
+  class DeviceEvent <<record>> {
+    device : String
+    severity : Severity
+  }
+  class AccessRecord <<record>> {
+    user : String
+    door : String
+    result : AccessResult
+    durationMs : long
+  }
+  enum Severity {
+    CRITICAL
+    ERROR
+    WARN
+    INFO
+  }
+  enum AccessResult {
+    GRANTED
+    DENIED
+  }
+}
+
+package aggregator <<Strategy + Template Method>> {
+  interface Aggregator {
+    +name() : String
+    +accepts(r : EventRecord) : boolean
+    +add(r : EventRecord)
+    +result() : Map<String,Object>
+  }
+  abstract class "TypedAggregator<T>" as TypedAggregator {
+    +add(r : EventRecord) {final}
+    #{abstract} accept(record : T)
+  }
+  class SensorAggregator
+  class DeviceEventAggregator
+  class AccessAggregator
+}
+
+class Statistics <<utility>> {
+  +{static} median(double[]) : double
+  +{static} populationStdDev(double[]) : double
+  +{static} nearestRankPercentile(List<Long>, p) : long
+  +{static} roundToOneDecimal(double) : Number
+}
+
+package output <<Strategy>> {
+  interface ResultWriter {
+    +write(outDir, name, result) : Path
+  }
+  class JsonResultWriter
+}
+
+Main ..> CliOptions : parses
+Main ..> AnalyzerFactory : uses
+CliOptions ..> CliException : throws
+AnalyzerFactory ..> EventStreamAnalyzer : creates
+EventStreamAnalyzer o--> "1" LineParser
+EventStreamAnalyzer o--> "1" RecordClassifier : head of chain
+EventStreamAnalyzer o--> "*" Aggregator
+EventStreamAnalyzer o--> "*" ResultWriter
+
+LineParser <|.. KeyValueLineParser
+RecordClassifier --> "0..1" RecordClassifier : next
+RecordClassifier <|-- SensorReadingClassifier
+RecordClassifier <|-- DeviceEventClassifier
+RecordClassifier <|-- AccessRecordClassifier
+RecordClassifier ..> EventRecord : creates
+
+EventRecord <|.. SensorReading
+EventRecord <|.. DeviceEvent
+EventRecord <|.. AccessRecord
+DeviceEvent --> Severity
+AccessRecord --> AccessResult
+
+Aggregator <|.. TypedAggregator
+TypedAggregator <|-- SensorAggregator
+TypedAggregator <|-- DeviceEventAggregator
+TypedAggregator <|-- AccessAggregator
+SensorAggregator ..> Statistics
+AccessAggregator ..> Statistics
+
+ResultWriter <|.. JsonResultWriter
+@enduml
