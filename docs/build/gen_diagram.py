@@ -121,7 +121,7 @@ factory = cls("AnalyzerFactory", 400, T + 46, 190, "AnalyzerFactory", stereo="Fa
               ops=["+createDefault() : EventStreamAnalyzer"], static_ops=True)
 esa = cls("EventStreamAnalyzer", 650, T + 22, 265, "EventStreamAnalyzer",
           attrs=["-linesRead : long", "-linesClassified : long"],
-          ops=["+process(line : String)", "+processFile(input : Path)",
+          ops=["+main(args : String[])  «JAR entry»", "+process(line : String)", "+processFile(input : Path)",
                "+results() : Map<String, Map<String,Object>>", "+writeResults(outDir : Path) : List<Path>"])
 
 path(f"M{main['x']},{main['cy']} H{cli_opts['r']}", dashed=True, end="open")

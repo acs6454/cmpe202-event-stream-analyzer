@@ -115,7 +115,7 @@ repeat <code>instanceof</code> and cast code. Both are easy to get subtly wrong.
 <h3><span class="tag t-f">Factory</span> — object wiring</h3>
 <p><b>Where:</b> <code>AnalyzerFactory.createDefault()</code> builds the parser, the classifier chain (in
 priority order), fresh stateful aggregators and the writers, then returns a ready
-<code>EventStreamAnalyzer</code>. <code>Main</code> never calls <code>new</code> on a concrete strategy.</p>
+<code>EventStreamAnalyzer</code>. The CLI code never calls <code>new</code> on a concrete strategy. (<code>EventStreamAnalyzer.main()</code> is the JAR entry point and passes the arguments to <code>cli.Main</code>.)</p>
 <p><b>Why:</b> otherwise the wiring would sit in <code>main()</code> or inside the analyzer's constructor,
 coupling them to every concrete class. Centralising it gives one known place to register a new
 type or format. It also guarantees that each run gets new aggregator instances, so no state leaks between runs.</p>

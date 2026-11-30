@@ -23,6 +23,7 @@ class AnalyzerFactory <<Factory>> {
 }
 
 class EventStreamAnalyzer {
+  +{static} main(args : String[])
   +process(line : String)
   +processFile(input : Path)
   +results() : Map<String, Map>
@@ -108,6 +109,7 @@ package output <<Strategy>> {
 
 Main ..> CliOptions : parses
 Main ..> AnalyzerFactory : uses
+EventStreamAnalyzer ..> Main : main() delegates
 CliOptions ..> CliException : throws
 AnalyzerFactory ..> EventStreamAnalyzer : creates
 EventStreamAnalyzer o--> "1" LineParser

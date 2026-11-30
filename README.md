@@ -14,7 +14,8 @@ line as a **Sensor Reading**, **Device Event** or **Access Record**, and writes 
 ./mvnw clean package
 ```
 
-This compiles the code, runs all JUnit tests, and produces a runnable fat jar at `target/analyzer.jar`.
+This compiles the code, runs all JUnit tests, and produces a runnable fat jar at `target/Arthi_ChandraSekar_EventStreamAnalyzer.jar`. Its main class is
+`edu.sjsu.cmpe202.eventstream.EventStreamAnalyzer`, which hands the arguments to the CLI code in `cli.Main`.
 
 Run only the tests:
 
@@ -25,7 +26,7 @@ Run only the tests:
 ## Run
 
 ```bash
-java -jar target/analyzer.jar --file samples/events.txt --outdir results/
+java -jar target/Arthi_ChandraSekar_EventStreamAnalyzer.jar --file samples/events.txt --outdir results/
 ```
 
 | Argument | Required | Description |

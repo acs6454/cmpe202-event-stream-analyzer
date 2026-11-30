@@ -2,6 +2,7 @@ package edu.sjsu.cmpe202.eventstream;
 
 import edu.sjsu.cmpe202.eventstream.aggregator.Aggregator;
 import edu.sjsu.cmpe202.eventstream.classifier.RecordClassifier;
+import edu.sjsu.cmpe202.eventstream.cli.Main;
 import edu.sjsu.cmpe202.eventstream.output.ResultWriter;
 import edu.sjsu.cmpe202.eventstream.parser.LineParser;
 
@@ -20,6 +21,8 @@ import java.util.Objects;
 /**
  * Orchestrates the pipeline: parse -&gt; classify -&gt; aggregate -&gt; write. Each stage is an
  * injected abstraction, so this class never changes when a record type or format is added.
+ *
+ * <p>It is also the JAR's main class: {@link #main(String[])} delegates to the CLI in {@link Main}.
  */
 public final class EventStreamAnalyzer {
 
@@ -30,6 +33,11 @@ public final class EventStreamAnalyzer {
 
     private long linesRead;
     private long linesClassified;
+
+    /** Application entry point: {@code java -jar ... --file events.txt [--outdir results/]}. */
+    public static void main(String[] args) {
+        System.exit(Main.run(args, System.out, System.err));
+    }
 
     public EventStreamAnalyzer(LineParser parser, RecordClassifier classifier,
                                List<Aggregator> aggregators, List<ResultWriter> writers) {

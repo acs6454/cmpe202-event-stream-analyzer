@@ -15,7 +15,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <jackson.version>2.21.5</jackson.version>
     <junit.version>5.11.4</junit.version>
-    <main.class>edu.sjsu.cmpe202.eventstream.cli.Main</main.class>
+    <main.class>edu.sjsu.cmpe202.eventstream.EventStreamAnalyzer</main.class>
   </properties>
 
   <dependencies>
@@ -33,7 +33,7 @@
   </dependencies>
 
   <build>
-    <finalName>analyzer</finalName>
+    <finalName>Arthi_ChandraSekar_EventStreamAnalyzer</finalName>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>

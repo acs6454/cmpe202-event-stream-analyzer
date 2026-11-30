@@ -42,16 +42,17 @@
 <line x1="400" y1="110" x2="590" y2="110" stroke="#333" stroke-width="0.8"/>
 <line x1="400" y1="116" x2="590" y2="116" stroke="#333" stroke-width="0.8"/>
 <text x="405.0" y="127.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111" text-decoration="underline">+createDefault() : EventStreamAnalyzer</text>
-<rect x="650" y="56" width="265" height="105.0" fill="#fff" stroke="#333" stroke-width="1"/>
+<rect x="650" y="56" width="265" height="117.5" fill="#fff" stroke="#333" stroke-width="1"/>
 <text x="782.5" y="69.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">EventStreamAnalyzer</text>
 <line x1="650" y1="74" x2="915" y2="74" stroke="#333" stroke-width="0.8"/>
 <text x="655.0" y="85.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">-linesRead : long</text>
 <text x="655.0" y="97.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">-linesClassified : long</text>
 <line x1="650" y1="105.0" x2="915" y2="105.0" stroke="#333" stroke-width="0.8"/>
-<text x="655.0" y="116.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+process(line : String)</text>
-<text x="655.0" y="128.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+processFile(input : Path)</text>
-<text x="655.0" y="141.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+results() : Map&lt;String, Map&lt;String,Object&gt;&gt;</text>
-<text x="655.0" y="153.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+writeResults(outDir : Path) : List&lt;Path&gt;</text>
+<text x="655.0" y="116.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+main(args : String[])  «JAR entry»</text>
+<text x="655.0" y="128.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+process(line : String)</text>
+<text x="655.0" y="141.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+processFile(input : Path)</text>
+<text x="655.0" y="153.5" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+results() : Map&lt;String, Map&lt;String,Object&gt;&gt;</text>
+<text x="655.0" y="166.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111">+writeResults(outDir : Path) : List&lt;Path&gt;</text>
 <path d="M212,101.5 H157" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#open)"/>
 <text x="184.5" y="97.5" font-size="9" text-anchor="middle" font-weight="normal" font-style="normal" fill="#333">«parses»</text>
 <path d="M89.5,141.5 V153.5" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#open)"/>
@@ -155,14 +156,14 @@
 <text x="941.0" y="362.0" font-size="10.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111">JsonResultWriter</text>
 <path d="M941.0,349 V334.5" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="5,3"/>
 <polygon points="941.0,323.5 935.0,334.5 947.0,334.5" fill="#fff" stroke="#333"/>
-<path d="M670,161.0 V191.0 H111.0 V269" fill="none" stroke="#333" stroke-width="1" marker-end="url(#open)" marker-start="url(#diamond)"/>
+<path d="M670,173.5 V203.5 H111.0 V269" fill="none" stroke="#333" stroke-width="1" marker-end="url(#open)" marker-start="url(#diamond)"/>
 <text x="107.0" y="264.0" font-size="9" text-anchor="end" font-weight="normal" font-style="normal" fill="#333">1</text>
-<path d="M715,161.0 V203.0 H366.0 V287" fill="none" stroke="#333" stroke-width="1" marker-end="url(#open)" marker-start="url(#diamond)"/>
+<path d="M715,173.5 V215.5 H366.0 V287" fill="none" stroke="#333" stroke-width="1" marker-end="url(#open)" marker-start="url(#diamond)"/>
 <text x="362.0" y="282.0" font-size="9" text-anchor="end" font-weight="normal" font-style="normal" fill="#333">1</text>
 <text x="352.0" y="282.0" font-size="9" text-anchor="end" font-weight="normal" font-style="italic" fill="#333">head of chain</text>
-<path d="M760,161.0 V211 H640 V287" fill="none" stroke="#333" stroke-width="1" marker-end="url(#open)" marker-start="url(#diamond)"/>
+<path d="M760,173.5 V211 H640 V287" fill="none" stroke="#333" stroke-width="1" marker-end="url(#open)" marker-start="url(#diamond)"/>
 <text x="636.0" y="282.0" font-size="9" text-anchor="end" font-weight="normal" font-style="normal" fill="#333">*</text>
-<path d="M880,161.0 V191.0 H941.0 V269" fill="none" stroke="#333" stroke-width="1" marker-end="url(#open)" marker-start="url(#diamond)"/>
+<path d="M880,173.5 V203.5 H941.0 V269" fill="none" stroke="#333" stroke-width="1" marker-end="url(#open)" marker-start="url(#diamond)"/>
 <text x="937.0" y="264.0" font-size="9" text-anchor="end" font-weight="normal" font-style="normal" fill="#333">*</text>
 <rect x="10" y="595" width="60" height="16" fill="#f4f4f4" stroke="#777777" stroke-width="1.2"/>
 <rect x="10" y="611" width="815" height="182" fill="#f4f4f4" stroke="#777777" stroke-width="1.2"/>

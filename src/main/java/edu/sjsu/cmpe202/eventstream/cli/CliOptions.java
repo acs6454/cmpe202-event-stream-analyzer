@@ -8,7 +8,7 @@ import java.nio.file.Paths;
 public record CliOptions(Path inputFile, Path outDir) {
 
     public static final String USAGE =
-            "Usage: java -jar analyzer.jar --file <events.txt> [--outdir <directory>]";
+            "Usage: java -jar Arthi_ChandraSekar_EventStreamAnalyzer.jar --file <events.txt> [--outdir <directory>]";
 
     /** Parses {@code --file <path>} (required) and {@code --outdir <dir>} (default: "."). */
     public static CliOptions parse(String[] args) throws CliException {
